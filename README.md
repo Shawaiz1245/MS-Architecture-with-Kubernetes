@@ -1,4 +1,4 @@
-# Project-15: Deploying MS Architecture with Kubernetes and Terraform
+Deploying MS Architecture with Kubernetes and Terraform
 
 ![](images/Project-15.png)
 
@@ -63,8 +63,6 @@ Create Docker image from Dockerfile under result_server/create_image/ directory 
 docker build -t <your_dockerhub_account_name>/phonebook-resultserver .
 ``` 
 
-![](images/images-created.png)
-
 #### Push images
 
 First login to your dockerHub account
@@ -80,7 +78,6 @@ docker push <your_dockerhub_account_name>/phonebook-webserver
 docker push <your_dockerhub_account_name>/phonebook-resultserver
 ``` 
 
-![](images/images-pushed.png)
 
 ### Step-5: Change image names 
 
@@ -89,7 +86,7 @@ Go to `resultserver_deployment.yml` change image name to you have pushed to Dock
  spec:
       containers:
         - name: result-app
-          image: rumeysakdogan/phonebook-resultserver 
+          image:tawakkal12/phonebook-resultserver 
 ```
 
 Go to `webserver_deployment.yml` change image name to you have pushed to DockerHub
@@ -97,7 +94,7 @@ Go to `webserver_deployment.yml` change image name to you have pushed to DockerH
  spec:
       containers:
         - name: result-app
-          image: rumeysakdogan/phonebook-webserver 
+          image: tawakkal12/phonebook-webserver 
 ```
 
 ### Step-6: Create secret/configMap
@@ -150,15 +147,3 @@ Webserver is running on NodePort: 30001
 We will add these ports to SecGrp of Worker Node.
 
 ![](images/nodeports-added-to-sg.png)
-
-### Step-9: Check your application is up and running
-
-Check your application from browser with below urls:
-
-* Webserver: <worker_node_public_ip>:30001
-
-![](images/phonebook-web-server.png)
-
-* Resultserver: <worker_node_public_ip>:30002
-
-![](images/phonebook-resullt-server.png)
